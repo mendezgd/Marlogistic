@@ -1,6 +1,6 @@
 site:
   name: Marlogistic
-  site: 'https://marlogistic.com.ar//'
+  site: 'https://marlogistic.com.ar'
   base: '/'
   trailingSlash: false
 
@@ -18,22 +18,21 @@ metadata:
   openGraph:
     site_name: Marlogistic
     images:
-      - url: '~/assets/images/mar1.webp'
+      - url: '~/assets/images/brand/og-marlogistic.jpg'
         width: 1200
-        height: 628
+        height: 630
     type: website
+    locale: es_AR
   twitter:
-    handle: '@onwidget'
-    site: '@onwidget'
     cardType: summary_large_image
 
 i18n:
-  language: en
+  language: es
   textDirection: ltr
 
 apps:
   blog:
-    isEnabled: true
+    isEnabled: false
     postsPerPage: 6
 
     post:

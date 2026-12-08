@@ -17,9 +17,9 @@ const metadata = {
   <Hero tagline="Ubicación">
     <Fragment slot="subtitle">
       <span class="sm:inline">
-        Ubicados a pocos km de Av Bernabe Marquez (ruta 4) y Av. camino del Buen Ayre, Prov BsAs, <span
-          class="font-semibold">Marlogistic</span
-        > ofrece accesibilidad estratégica para tus necesidades logísticas.
+        Ubicados a pocos kilómetros de la Av. Bernabé Márquez (Ruta 4) y del Camino del Buen Ayre, en la Provincia de
+        Buenos Aires, <span class="font-semibold">Marlogistic</span> ofrece accesibilidad estratégica para tus necesidades
+        logísticas.
       </span>
     </Fragment>
     <!-- Inserta el iframe aquí dentro del slot "content" -->
@@ -30,6 +30,7 @@ const metadata = {
           class="w-full max-w-lg md:max-w-xl lg:max-w-2xl h-64 md:h-80 lg:h-96"
           style="border:0;"
           allowfullscreen=""
+          title="Mapa de ubicación de Marlogistic en Hurlingham"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
         >
@@ -214,21 +215,16 @@ const metadata = {
 
   <Features2
     tagline="Contactanos"
-    columns={3}
+    columns={2}
     items={[
       {
-        title: 'Whatsapp',
-        description: '+54 11 3489 6666',
-        icon: 'tabler:messages',
-      },
-      {
         title: 'Email',
-        description: 'pedidos@marlogistic.com.ar',
+        description: '<a href="mailto:pedidos@marlogistic.com.ar" class="underline">pedidos@marlogistic.com.ar</a>',
         icon: 'tabler:mail',
       },
       {
         title: 'Ubicación',
-        description: 'General alfredo rodriguez 1137, Hurlingham',
+        description: 'General Alfredo Rodríguez 1137, Hurlingham, Provincia de Buenos Aires',
         icon: 'tabler:map-pin',
       },
     ]}

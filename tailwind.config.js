@@ -12,6 +12,33 @@ export default {
         accent: 'var(--aw-color-accent)',
         default: 'var(--aw-color-text-default)',
         muted: 'var(--aw-color-text-muted)',
+        // Paleta de marca, tomada del logo de Marlogistic
+        brand: {
+          50: '#F1F5FA',
+          100: '#E2EAF4',
+          200: '#C5D4E8',
+          300: '#9DB5D6',
+          400: '#6E8FC0',
+          500: '#3A64A0', // azul acero del logo
+          600: '#335990',
+          700: '#2B4B79',
+          800: '#233D62',
+          900: '#1C304D',
+          950: '#121F33',
+        },
+        graphite: {
+          50: '#F5F5F4',
+          100: '#E0DDDC', // gris claro del isotipo
+          200: '#C7C6C5',
+          300: '#A3A5A6',
+          400: '#7A7E81',
+          500: '#5A5F63',
+          600: '#43484C',
+          700: '#33383B',
+          800: '#262A2D', // fondo del logo
+          900: '#212528', // logotipo
+          950: '#17191B',
+        },
       },
       fontFamily: {
         sans: ['var(--aw-font-sans, ui-sans-serif)', ...defaultTheme.fontFamily.sans],

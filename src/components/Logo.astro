@@ -1,9 +1,26 @@
 ---
+import { Image } from 'astro:assets';
 import { SITE } from 'astrowind:config';
+import isotipo from '~/assets/images/brand/isotipo.png';
+import logotipo from '~/assets/images/brand/logotipo.png';
+
+export interface Props {
+  size?: 'md' | 'sm';
+}
+
+const { size = 'md' } = Astro.props;
+const markClass = size === 'sm' ? 'h-8 w-8' : 'h-9 w-9 md:h-10 md:w-10';
+const wordClass = size === 'sm' ? 'h-3.5' : 'h-4 md:h-[18px]';
 ---
 
-<span
-  class="self-center ml-2 rtl:ml-0 rtl:mr-2 text-2xl md:text-xl font-bold text-gray-900 whitespace-nowrap dark:text-white"
->
-  🚛 {SITE?.name}
+<span class="flex items-center gap-2.5 self-center">
+  <Image src={isotipo} alt="" width={80} height={80} class:list={[markClass, 'rounded-lg shadow-sm']} loading="eager" />
+  <Image
+    src={logotipo}
+    alt={SITE?.name ?? 'Marlogistic'}
+    width={637}
+    height={72}
+    class:list={[wordClass, 'w-auto dark:invert']}
+    loading="eager"
+  />
 </span>

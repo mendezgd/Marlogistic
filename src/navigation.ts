@@ -12,15 +12,15 @@ export const headerData = {
       href: getPermalink('/#features'),
     },
     {
-      text: 'Quienes sómos?',
+      text: '¿Quiénes somos?',
       href: getPermalink('/#quienes'),
     },
-    /* {
+    {
       text: 'Contacto',
       href: '/contact',
-    }, */
+    },
     {
-      text: 'Contacto y ubicación',
+      text: 'Ubicación',
       href: '/ubicacion',
     },
   ],
@@ -38,19 +38,14 @@ export const footerData = {
     }, */
     {
       title: 'Nosotros',
-      links: [{ text: 'Quienes somos?', href: '/#quienes' }],
+      links: [{ text: '¿Quiénes somos?', href: '/#quienes' }],
     },
-    {
-      title: 'Recursos',
-      links: [{ text: 'Whatsapp', href: 'https://wa.me/541134896666', target: '_blank' }],
-    },
-
     {
       title: 'Contacto',
       links: [
-        { text: 'Contactanos', href: '/ubicacion' },
-        /* { text: 'Ubicación', href: '/ubicacion' }, */
-        { text: 'Solicitar Presupuesto', href: 'mailto:pedidos@marlogistic.com.ar' },
+        { text: 'Contactanos', href: '/contact' },
+        { text: 'Ubicación', href: '/ubicacion' },
+        { text: 'Solicitar presupuesto', href: 'mailto:pedidos@marlogistic.com.ar' },
       ],
     },
   ],
