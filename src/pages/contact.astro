@@ -5,55 +5,64 @@ import ContactUs from '~/components/widgets/Contact.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 
 const metadata = {
-  title: 'Contact',
+  title: 'Contacto',
 };
 ---
 
 <Layout metadata={metadata}>
   <!-- HeroText Widget ******************* -->
 
-  <HeroText tagline="Contacto" title="Escribinos!" />
+  <HeroText tagline="Contacto" title="¡Escribinos!" />
 
   <ContactUs
     id="form"
     title="Dejanos tu mensaje"
-    subtitle="Estamos aquí para ayudarte. Completa el formulario y nuestro equipo de soporte te responderá en un plazo de 24 horas hábiles. Tu satisfacción es nuestra prioridad."
+    subtitle="Completá el formulario y te respondemos por email dentro de las 24 horas hábiles."
     inputs={[
       {
         type: 'text',
         name: 'name',
         label: 'Nombre',
+        autocomplete: 'name',
+        required: true,
+      },
+      {
+        type: 'text',
+        name: 'empresa',
+        label: 'Empresa',
+        autocomplete: 'organization',
       },
       {
         type: 'email',
         name: 'email',
         label: 'Email',
+        autocomplete: 'email',
+        required: true,
       },
     ]}
     textarea={{
       label: 'Mensaje',
+      placeholder: 'Contanos qué necesitás: tipo de mercadería, volumen aproximado, plazos…',
+      required: true,
     }}
+    button="Enviar mensaje"
     description="Nuestro equipo generalmente responde dentro de las 24 horas hábiles."
   />
 
   <!-- Features2 Widget ************** -->
 
   <Features2
-    title="Estamos para ayudarte!"
+    title="¡Estamos para ayudarte!"
+    columns={2}
     items={[
       {
-        title: 'Teléfono',
-        description: '+54 11 2035 6609',
-        icon: 'tabler:headset',
-      },
-      {
         title: 'Email',
-        description: 'pedidos@marlogistic.com.ar',
+        description: '<a href="mailto:pedidos@marlogistic.com.ar" class="underline">pedidos@marlogistic.com.ar</a>',
         icon: 'tabler:mail',
       },
       {
         title: 'Ubicación',
-        description: 'General alfredo rodriguez 1137, Hurlingham',
+        description: 'General Alfredo Rodríguez 1137, Hurlingham, Provincia de Buenos Aires',
         icon: 'tabler:map-pin',
       },
     ]}
