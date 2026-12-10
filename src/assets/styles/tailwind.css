@@ -26,7 +26,7 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-brand-500 focus:ring-offset-brand-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 rounded border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-brand-500 focus:ring-offset-brand-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
   }
 
   .btn-primary {
@@ -39,6 +39,69 @@
 
   .btn-tertiary {
     @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+  }
+}
+
+/* ---------- Marlogistic 2.0 ---------- */
+@layer components {
+  .section-label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.18em];
+  }
+
+  .display {
+    font-family: var(--aw-font-heading);
+    font-stretch: 87%;
+    @apply font-bold tracking-[-0.02em];
+  }
+
+  /* Lamas de la persiana del isotipo, como patrón */
+  .shutter-pattern {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgb(58 100 160 / var(--shutter-opacity, 0.14)) 0 3px,
+      transparent 3px 14px
+    );
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-semibold text-brand-500 underline-offset-4 hover:underline;
+  }
+}
+
+/* Animación de entrada del hero: la persiana se abre y revela el galpón */
+@keyframes shutter-open {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+.shutter > span {
+  display: block;
+  flex: 1;
+  transform-origin: top;
+  background: #17191b;
+  border-bottom: 3px solid rgb(58 100 160 / 0.9);
+  animation: shutter-open 700ms cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.rise {
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shutter {
+    display: none;
+  }
+
+  .rise {
+    animation: none;
   }
 }
 

@@ -1,0 +1,168 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from '~/components/Logo.astro';
+import { nav } from '~/data/site';
+
+export interface Props {
+  /** Header transparente sobre un hero oscuro hasta que se hace scroll */
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header
+  id="site-header"
+  data-overlay={overlay ? 'true' : 'false'}
+  data-scrolled="false"
+  class="site-header fixed inset-x-0 top-0 z-50 transition-colors duration-300"
+>
+  <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
+    <a href="/" aria-label="Marlogistic - Inicio" class="shrink-0">
+      <Logo inverted={overlay} />
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map(({ text, href }) => (
+            <li>
+              <a
+                href={href}
+                class="header-link rounded px-3 py-2 text-[15px] font-medium transition-colors"
+                aria-current={href === path ? 'page' : undefined}
+              >
+                {text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="/contact" class="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
+        Pedir cotización
+        <Icon name="tabler:arrow-right" class="h-4 w-4" aria-hidden="true" />
+      </a>
+      <button
+        type="button"
+        class="header-link -mr-2 inline-flex h-11 w-11 items-center justify-center rounded lg:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <span class="sr-only">Abrir menú</span>
+        <Icon name="tabler:menu-2" class="h-6 w-6" data-icon-open aria-hidden="true" />
+        <Icon name="tabler:x" class="hidden h-6 w-6" data-icon-close aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden h-[calc(100svh-72px)] overflow-y-auto border-t border-white/10 bg-graphite-950 text-bone lg:hidden"
+    data-mobile-menu
+  >
+    <nav aria-label="Navegación móvil" class="mx-auto max-w-7xl px-5 pb-8 pt-4">
+      <ul class="divide-y divide-white/10">
+        {
+          nav.map(({ text, href }, i) => (
+            <li>
+              <a href={href} class="flex items-center justify-between py-4 text-xl font-medium" data-menu-link>
+                <span>
+                  <span class="mr-3 font-mono text-xs text-brand-300">{String(i + 1).padStart(2, '0')}</span>
+                  {text}
+                </span>
+                <Icon name="tabler:arrow-right" class="h-5 w-5 text-brand-300" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/contact" class="btn-primary mt-6 w-full" data-menu-link>
+        Pedir cotización
+        <Icon name="tabler:arrow-right" class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Estado sólido (por defecto, y siempre al hacer scroll o con el menú abierto) */
+  .site-header {
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgb(33 37 40 / 0.08);
+    color: #212528;
+  }
+  .header-link:hover,
+  .header-link[aria-current='page'] {
+    color: #3a64a0;
+  }
+
+  /* Estado transparente sobre el hero oscuro */
+  .site-header[data-overlay='true'][data-scrolled='false']:not([data-open]) {
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+    color: #f5f5f4;
+  }
+  .site-header[data-overlay='true'][data-scrolled='false']:not([data-open]) .header-link:hover {
+    color: #9db5d6;
+  }
+
+  /* Menú móvil abierto: header grafito, continuo con el panel */
+  .site-header[data-open] {
+    background: #17191b;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+    color: #f5f5f4;
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  if (header) {
+    const overlay = header.dataset.overlay === 'true';
+    const word = header.querySelector<HTMLElement>('[data-logo-word]');
+    const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const menu = header.querySelector<HTMLElement>('[data-mobile-menu]');
+
+    const syncLogo = () => {
+      const open = header.hasAttribute('data-open');
+      const transparent = overlay && header.dataset.scrolled === 'false' && !open;
+      word?.classList.toggle('invert', transparent || open);
+    };
+
+    const onScroll = () => {
+      header.dataset.scrolled = window.scrollY > 24 ? 'true' : 'false';
+      syncLogo();
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const setOpen = (open: boolean) => {
+      if (!toggle || !menu) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.sr-only')!.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+      toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+      menu.classList.toggle('hidden', !open);
+      header.toggleAttribute('data-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      syncLogo();
+    };
+
+    toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu?.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>

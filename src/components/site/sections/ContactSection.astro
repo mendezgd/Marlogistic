@@ -1,0 +1,81 @@
+---
+import { Icon } from 'astro-icon/components';
+import Form from '~/components/ui/Form.astro';
+import SectionHeading from '~/components/site/SectionHeading.astro';
+import { company, contact, fullAddress } from '~/data/site';
+
+export interface Props {
+  index?: string;
+}
+
+const { index = '06' } = Astro.props;
+---
+
+<section
+  id="contacto"
+  aria-labelledby="contacto-titulo"
+  class="relative isolate scroll-mt-20 overflow-hidden bg-graphite-950 py-24 text-bone md:py-32"
+>
+  <div class="shutter-pattern absolute inset-0 -z-10" style="--shutter-opacity:0.09" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-5">
+      <SectionHeading
+        id="contacto-titulo"
+        index={index}
+        label="Contacto"
+        title="Contanos qué necesitás guardar."
+        intro={contact.subtitle}
+        tone="dark"
+      />
+
+      <ul class="mt-10 space-y-5 text-graphite-100">
+        <li class="flex gap-4">
+          <Icon name="tabler:mail" class="h-6 w-6 shrink-0 text-brand-300" aria-hidden="true" />
+          <span>
+            <span class="block font-mono text-xs uppercase tracking-wider text-graphite-300">Email</span>
+            <a href={`mailto:${company.email}`} class="break-all text-lg font-medium underline-offset-4 hover:underline"
+              >{company.email}</a
+            >
+          </span>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="tabler:map-pin" class="h-6 w-6 shrink-0 text-brand-300" aria-hidden="true" />
+          <span>
+            <span class="block font-mono text-xs uppercase tracking-wider text-graphite-300">Ubicación</span>
+            <span class="text-lg font-medium">{fullAddress}</span>
+          </span>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="tabler:clock" class="h-6 w-6 shrink-0 text-brand-300" aria-hidden="true" />
+          <span>
+            <span class="block font-mono text-xs uppercase tracking-wider text-graphite-300">Respuesta</span>
+            <span class="text-lg font-medium">Dentro de las 24 horas hábiles</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <div class="rounded bg-white p-6 text-graphite-900 shadow-2xl sm:p-10">
+        <h3 class="display text-2xl">{contact.title}</h3>
+        <div class="mt-6">
+          <Form
+            inputs={[
+              { type: 'text', name: 'name', label: 'Nombre', autocomplete: 'name', required: true },
+              { type: 'text', name: 'empresa', label: 'Empresa', autocomplete: 'organization' },
+              { type: 'email', name: 'email', label: 'Email', autocomplete: 'email', required: true },
+            ]}
+            textarea={{
+              label: 'Mensaje',
+              placeholder: 'Contanos qué necesitás: tipo de mercadería, volumen aproximado, plazos…',
+              required: true,
+            }}
+            button="Enviar mensaje"
+            description={company.responseTime}
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

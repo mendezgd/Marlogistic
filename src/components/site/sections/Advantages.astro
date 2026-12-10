@@ -1,0 +1,47 @@
+---
+import Photo from '~/components/site/Photo.astro';
+import SectionHeading from '~/components/site/SectionHeading.astro';
+import { advantages } from '~/data/site';
+import mar9 from '~/assets/images/mar9.webp';
+---
+
+<section
+  aria-labelledby="ventajas-titulo"
+  class="relative isolate overflow-hidden bg-graphite-950 py-24 text-bone md:py-32"
+>
+  <div class="absolute inset-y-0 right-0 -z-10 hidden w-[42%] lg:block" aria-hidden="true">
+    <Photo
+      src={mar9}
+      widths={[600, 900]}
+      sizes="42vw"
+      alt=""
+      class="h-full w-full object-cover opacity-40"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-graphite-950 to-graphite-950/20"></div>
+  </div>
+  <div class="shutter-pattern absolute inset-x-0 top-0 -z-10 h-24" style="--shutter-opacity:0.25" aria-hidden="true">
+  </div>
+
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <SectionHeading
+      id="ventajas-titulo"
+      index="03"
+      label="Por qué Marlogistic"
+      title="Tecnología, escala y transparencia en cada operación."
+      tone="dark"
+    />
+
+    <ol class="mt-14 grid gap-px overflow-hidden rounded bg-white/10 sm:grid-cols-2 lg:max-w-[62%] lg:grid-cols-2">
+      {
+        advantages.map(({ title, description }, i) => (
+          <li class="bg-graphite-950/95 p-7 md:p-8">
+            <span class="font-mono text-xs text-brand-300">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="display mt-4 text-xl text-bone">{title}</h3>
+            <p class="mt-2 leading-relaxed text-graphite-200">{description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

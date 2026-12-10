@@ -1,0 +1,59 @@
+---
+import Photo from '~/components/site/Photo.astro';
+import { Icon } from 'astro-icon/components';
+import SectionHeading from '~/components/site/SectionHeading.astro';
+import { about, philosophy } from '~/data/site';
+import mar5 from '~/assets/images/mar5.webp';
+---
+
+<section id="nosotros" aria-labelledby="nosotros-titulo" class="scroll-mt-20 bg-bone py-24 md:py-32">
+  <span id="quienes" aria-hidden="true"></span>
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
+    <div class="relative lg:col-span-5">
+      <div class="aspect-[4/5] overflow-hidden rounded">
+        <Photo
+          src={mar5}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 1024px) 100vw, 40vw"
+          alt="Interior del depósito de Marlogistic con estanterías y pasillos demarcados"
+          class="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+      <div
+        class="absolute -bottom-6 -right-3 max-w-[16rem] rounded bg-graphite-950 p-5 text-bone shadow-xl sm:-right-6"
+      >
+        <p class="section-label text-brand-300">Filosofía</p>
+        <p class="mt-2 leading-snug">{philosophy}</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <SectionHeading
+        id="nosotros-titulo"
+        index="04"
+        label="¿Quiénes somos?"
+        title="Una empresa familiar con oficio logístico."
+      />
+      <p class="mt-8 border-l-2 border-brand-500 pl-5 text-xl leading-relaxed text-graphite-900 md:text-2xl">
+        {about.intro}
+      </p>
+
+      <ul class="mt-12 space-y-8">
+        {
+          about.values.map(({ title, description }) => (
+            <li class="flex gap-4">
+              <span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+                <Icon name="tabler:check" class="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 class="text-lg font-semibold text-graphite-900">{title}</h3>
+                <p class="mt-1 leading-relaxed text-graphite-600">{description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

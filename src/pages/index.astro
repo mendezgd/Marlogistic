@@ -1,186 +1,51 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Note from '~/components/widgets/Note.astro';
-import Features from '~/components/widgets/Features.astro';
-import Content from '~/components/widgets/Content.astro';
+import HomeHero from '~/components/site/sections/HomeHero.astro';
+import Highlights from '~/components/site/sections/Highlights.astro';
+import Services from '~/components/site/sections/Services.astro';
+import Facilities from '~/components/site/sections/Facilities.astro';
+import Advantages from '~/components/site/sections/Advantages.astro';
+import About from '~/components/site/sections/About.astro';
+import Location from '~/components/site/sections/Location.astro';
+import ContactSection from '~/components/site/sections/ContactSection.astro';
+import { company } from '~/data/site';
+import logoImage from '~/assets/images/brand/isotipo.png';
 
 const metadata = {
-  title: 'Marlogistic',
+  title: 'Marlogistic — Operador logístico 3PL y almacenamiento en Hurlingham',
   ignoreTitleTemplate: true,
+  description:
+    'Marlogistic: operador logístico 3PL en Hurlingham, Provincia de Buenos Aires. Almacenamiento personalizado, seguridad 24/7, transporte y distribución. Empresa familiar con más de una década de experiencia.',
+};
+
+const siteUrl = Astro.site?.origin ?? 'https://marlogistic.com.ar';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: company.name,
+  description: company.description,
+  url: siteUrl,
+  email: company.email,
+  logo: `${siteUrl}${logoImage.src}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.address.street,
+    addressLocality: company.address.locality,
+    addressRegion: company.address.region,
+    postalCode: company.address.postalCode,
+    addressCountry: company.address.country,
+  },
 };
 ---
 
-<Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-
-  <Hero
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Contactanos',
-        href: '/contact',
-        icon: 'tabler:mail',
-      },
-      { text: 'Saber Más', href: '#features' },
-    ]}
-    image={{ src: '~/assets/images/mar9.webp', alt: 'Marlogistic Hero Image' }}
-  >
-    <Fragment slot="title">
-      <span class="text-brand-500 dark:text-brand-300 highlight"> Marlogistic</span>
-      <span class="xl:inline">Operador 3PL</span>
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      <span>
-        <span class="font-semibold">Marlogistic</span> ofrece soluciones de almacenamiento y gestión de depósitos a nivel
-        global. Con un equipo capacitado y tecnología avanzada, aseguramos seguridad y eficiencia en la gestión de tus bienes.</span
-      >
-    </Fragment>
-  </Hero>
-
-  <!-- Note Widget ******************* -->
-
-  <Note />
-
-  <!-- Features Widget *************** -->
-
-  <Features
-    id="features"
-    tagline="Características"
-    title=""
-    subtitle="Nos comprometemos a ofrecer soluciones de almacenamiento de alta calidad adaptadas a tus necesidades. Descubre las ventajas de trabajar con nosotros."
-    items={[
-      {
-        title: 'Almacenamiento Personalizado',
-        description: 'Espacios diseñados a medida para satisfacer las necesidades específicas de cada cliente.',
-        icon: 'tabler:server',
-      },
-      {
-        title: 'Tecnología de Vanguardia',
-        description: 'Equipos y sistemas avanzados para optimizar todos los procesos logísticos.',
-        icon: 'tabler:components',
-      },
-      {
-        title: 'Seguridad 24/7',
-        description:
-          'Vigilancia continua y protocolos estrictos para garantizar la protección de los bienes almacenados.',
-        icon: 'tabler:shield',
-      },
-      {
-        title: 'Operador logístico 3PL',
-        description:
-          ' Soluciones completas que incluyen transporte y distribución, facilitando toda la cadena de suministro.',
-        icon: 'tabler:tir',
-      },
-      {
-        title: 'Optimización de Espacios',
-        description:
-          'Soluciones innovadoras para maximizar el uso del espacio disponible, reduciendo costos y mejorando la eficiencia.',
-        icon: 'tabler:arrows-right-left',
-      },
-      {
-        title: 'Servicio al Cliente Dedicado',
-        description:
-          'Un equipo de profesionales siempre disponible para ofrecer soporte y resolver cualquier inquietud. Teniendo una comunicación constante.',
-        icon: 'tabler:headset',
-      },
-    ]}
-  />
-
-  <!-- Content Widget **************** -->
-
-  <Content
-    isReversed
-    id="quienes"
-    tagline="¿Quiénes somos?"
-    title=""
-    items={[
-      {
-        title: 'Trato Personalizado',
-        description: 'En Marlogistic nos enorgullecemos de ofrecer un trato cercano y personalizado.',
-      },
-
-      {
-        title: 'Experiencia Heredada',
-        description:
-          'Nuestra experiencia se ha transmitido de generación en generación, asegurando un conocimiento profundo y un servicio de calidad.',
-      },
-
-      {
-        title: 'Valores Fundamentales',
-        description:
-          'La integridad, la honestidad y la responsabilidad son pilares que guían todas nuestras operaciones diarias.',
-      },
-    ]}
-    image={{
-      src: '~/assets/images/mar5.webp',
-      alt: 'Imagen de depósito',
-    }}
-  >
-    <Fragment slot="content">
-      <!-- <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Control de Calidad Riguroso</h3> -->
-      Nuestra experiencia de más de una década en la industria logística nos permite ofrecer servicios confiables, respaldados
-      por la dedicación de una empresa familiar.
-    </Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-brand-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
-
-  <!-- Content Widget **************** -->
-
-  <Content
-    isAfterContent
-    items={[
-      {
-        title: 'Automatización',
-        description: `Implementamos sistemas automatizados para optimizar la eficiencia operativa.`,
-      },
-      {
-        title: 'Innovación Continua',
-        description: 'Nos esforzamos constantemente en mejorar y adoptar nuevas tecnologías.',
-      },
-      {
-        title: 'Maquinaria de Última Generación',
-        description: 'Equipos modernos y eficientes para garantizar una manipulación correcta y segura de tus bienes.',
-      },
-    ]}
-    image={{
-      src: '~/assets/images/mar7.webp',
-      alt: 'Blueprint Image',
-    }}
-  >
-    <Fragment slot="content">Garantizamos satisfacción del servicio en todos los procesos contratados.</Fragment
-    ></Content
-  >
-  <Content
-    isReversed
-    items={[
-      {
-        title: 'Escalabilidad',
-        description: 'Podemos ajustar nuestros servicios para empresas de cualquier tamaño.',
-      },
-      {
-        title: 'Transparencia',
-        description: 'Ofrecemos total transparencia en todas nuestras operaciones y procesos.',
-      },
-      {
-        title: 'Facilidad de Acceso',
-        description:
-          'Nuestras instalaciones están ubicadas geográficamente para facilitar el acceso a los distintos puntos del país.',
-      },
-    ]}
-    image={{
-      src: '~/assets/images/mar2.webp',
-      alt: 'Imagen de depósito',
-    }}
-  >
-    <Fragment slot="content"></Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-brand-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
+<Layout metadata={metadata} overlayHeader>
+  <HomeHero />
+  <Highlights />
+  <Services />
+  <Facilities />
+  <Advantages />
+  <About />
+  <Location />
+  <ContactSection />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Layout>

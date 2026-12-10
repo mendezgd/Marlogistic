@@ -6,9 +6,11 @@ import logotipo from '~/assets/images/brand/logotipo.png';
 
 export interface Props {
   size?: 'md' | 'sm';
+  /** Logotipo en claro, para fondos oscuros */
+  inverted?: boolean;
 }
 
-const { size = 'md' } = Astro.props;
+const { size = 'md', inverted = false } = Astro.props;
 const markClass = size === 'sm' ? 'h-8 w-8' : 'h-9 w-9 md:h-10 md:w-10';
 const wordClass = size === 'sm' ? 'h-3.5' : 'h-4 md:h-[18px]';
 ---
@@ -20,7 +22,8 @@ const wordClass = size === 'sm' ? 'h-3.5' : 'h-4 md:h-[18px]';
     alt={SITE?.name ?? 'Marlogistic'}
     width={637}
     height={72}
-    class:list={[wordClass, 'w-auto dark:invert']}
+    class:list={[wordClass, 'w-auto transition-[filter] duration-300', { invert: inverted }]}
+    data-logo-word
     loading="eager"
   />
 </span>
