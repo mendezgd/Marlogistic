@@ -50,8 +50,7 @@
 
   .display {
     font-family: var(--aw-font-heading);
-    font-stretch: 87%;
-    @apply font-bold tracking-[-0.02em];
+    @apply font-extrabold tracking-[-0.02em];
   }
 
   /* Lamas de la persiana del isotipo, como patrón */
