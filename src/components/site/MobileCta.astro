@@ -1,0 +1,41 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-graphite-900/10 bg-white/95 p-3 backdrop-blur transition-transform duration-300 md:hidden"
+  data-mobile-cta
+  aria-hidden="true"
+>
+  <a href="/contact" class="btn-primary w-full" tabindex="-1">
+    Pedir cotización
+    <Icon name="tabler:arrow-right" class="h-4 w-4" aria-hidden="true" />
+  </a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mobile-cta]');
+  if (bar) {
+    const link = bar.querySelector('a');
+    // Se oculta cuando el formulario o el footer están a la vista
+    const targets = [document.getElementById('contacto'), document.querySelector('footer')].filter(
+      (el): el is HTMLElement => !!el
+    );
+    // Si la página ya tiene el formulario, el botón baja directo a él
+    if (link && document.getElementById('contacto')) link.setAttribute('href', '#contacto');
+    const visible = new Set<Element>();
+    const update = () => {
+      const show = window.scrollY > window.innerHeight * 0.6 && visible.size === 0;
+      bar.classList.toggle('translate-y-full', !show);
+      bar.setAttribute('aria-hidden', String(!show));
+      link?.setAttribute('tabindex', show ? '0' : '-1');
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      update();
+    });
+    targets.forEach((t) => observer.observe(t));
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

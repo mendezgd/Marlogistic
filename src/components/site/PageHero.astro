@@ -1,0 +1,21 @@
+---
+export interface Props {
+  label: string;
+  title: string;
+  intro?: string;
+}
+
+const { label, title, intro } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-graphite-950 text-bone">
+  <div class="shutter-pattern absolute inset-0 -z-10" style="--shutter-opacity:0.12" aria-hidden="true"></div>
+  <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+    <p class="section-label flex items-center gap-3 text-brand-300">
+      <span class="h-px w-8 bg-brand-300/60" aria-hidden="true"></span>
+      {label}
+    </p>
+    <h1 class="display mt-5 max-w-4xl text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-7xl">{title}</h1>
+    {intro && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-graphite-200">{intro}</p>}
+  </div>
+</section>

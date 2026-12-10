@@ -1,0 +1,126 @@
+---
+import Photo from '~/components/site/Photo.astro';
+import { Icon } from 'astro-icon/components';
+import SectionHeading from '~/components/site/SectionHeading.astro';
+import { facilities, specSheet } from '~/data/site';
+
+import mar6 from '~/assets/images/mar6.webp';
+import mar2 from '~/assets/images/mar2.webp';
+import mar1 from '~/assets/images/mar1.webp';
+import mar7 from '~/assets/images/mar7.webp';
+import mar4 from '~/assets/images/mar4.webp';
+
+const gallery = [
+  {
+    src: mar6,
+    alt: 'Interior del depósito con mercadería paletizada y bobinas',
+    caption: 'Nave · mercadería paletizada',
+  },
+  { src: mar2, alt: 'Muelle de carga con rampa y camión en el depósito', caption: 'Muelle · carga y descarga' },
+  { src: mar1, alt: 'Autoelevadores frente al depósito', caption: 'Equipamiento · autoelevadores' },
+  { src: mar7, alt: 'Exterior del depósito con playa de maniobras', caption: 'Exterior · playa de maniobras' },
+  { src: mar4, alt: 'Flota de autoelevadores en el predio', caption: 'Equipamiento · flota' },
+];
+---
+
+<section
+  id="instalaciones"
+  aria-labelledby="instalaciones-titulo"
+  class="scroll-mt-20 overflow-hidden bg-white py-24 md:py-32"
+>
+  <div class="mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-10">
+    <div class="min-w-0 lg:col-span-5">
+      <SectionHeading id="instalaciones-titulo" index="02" label="Instalaciones" title={facilities.title} />
+
+      <dl class="mt-10 border-t border-graphite-900/15">
+        {
+          specSheet.map(({ label, value }) => (
+            <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-graphite-900/15 py-4 sm:grid-cols-[9rem_1fr]">
+              <dt class="font-mono text-xs uppercase tracking-wider text-graphite-500">{label}</dt>
+              <dd class="text-[15px] font-medium leading-snug text-graphite-900">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="mt-8 border-l-2 border-signal pl-4 text-lg font-medium leading-snug text-graphite-900">
+        {facilities.guarantee}
+      </p>
+    </div>
+
+    <div class="min-w-0 lg:col-span-7">
+      <div class="flex items-center justify-between">
+        <p class="section-label text-graphite-500">Recorrido · {gallery.length} fotos</p>
+        <div class="flex gap-2" data-gallery-controls>
+          <button
+            type="button"
+            class="inline-flex h-11 w-11 items-center justify-center rounded border border-graphite-900/15 text-graphite-900 transition-colors hover:border-brand-500 hover:text-brand-500 disabled:opacity-30"
+            data-dir="-1"
+            aria-label="Foto anterior"
+          >
+            <Icon name="tabler:arrow-right" class="h-5 w-5 rotate-180" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-11 w-11 items-center justify-center rounded border border-graphite-900/15 text-graphite-900 transition-colors hover:border-brand-500 hover:text-brand-500 disabled:opacity-30"
+            data-dir="1"
+            aria-label="Foto siguiente"
+          >
+            <Icon name="tabler:arrow-right" class="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <ul
+        class="-mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:thin] md:mx-0 md:px-0"
+        data-gallery
+        aria-label="Galería de instalaciones"
+        tabindex="0"
+      >
+        {
+          gallery.map(({ src, alt, caption }, i) => (
+            <li class="w-[78%] shrink-0 snap-start sm:w-[48%]">
+              <figure>
+                <div class="aspect-[3/4] overflow-hidden rounded bg-graphite-100">
+                  <Photo
+                    src={src}
+                    widths={[360, 540, 720]}
+                    sizes="(max-width: 640px) 78vw, (max-width: 1024px) 48vw, 400px"
+                    alt={alt}
+                    class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption class="mt-3 flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-graphite-500">
+                  <span class="text-brand-500">{String(i + 1).padStart(2, '0')}</span>
+                  {caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-gallery]');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-gallery-controls] button');
+  if (track) {
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 4;
+      buttons.forEach((b) => (b.disabled = b.dataset.dir === '-1' ? track.scrollLeft <= 4 : track.scrollLeft >= max));
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const item = track.querySelector('li');
+        const step = (item?.getBoundingClientRect().width ?? 300) + 16;
+        track.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
+      })
+    );
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+</script>

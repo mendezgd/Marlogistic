@@ -1,0 +1,36 @@
+---
+export interface Props {
+  index?: string;
+  label: string;
+  title: string;
+  intro?: string;
+  tone?: 'light' | 'dark';
+  id?: string;
+  class?: string;
+}
+
+const { index, label, title, intro, tone = 'light', id, class: className } = Astro.props;
+const dark = tone === 'dark';
+---
+
+<div class:list={['max-w-3xl', className]}>
+  <p class:list={['section-label flex items-center gap-3', dark ? 'text-brand-300' : 'text-brand-500']}>
+    {index && <span>{index}</span>}
+    <span class:list={['h-px w-8', dark ? 'bg-brand-300/60' : 'bg-brand-500/60']} aria-hidden="true"></span>
+    <span>{label}</span>
+  </p>
+  <h2
+    id={id}
+    class:list={[
+      'display mt-5 text-[2rem] leading-[1.05] sm:text-5xl lg:text-[3.5rem]',
+      dark ? 'text-bone' : 'text-graphite-900',
+    ]}
+  >
+    {title}
+  </h2>
+  {
+    intro && (
+      <p class:list={['mt-6 text-lg leading-relaxed', dark ? 'text-graphite-200' : 'text-graphite-600']}>{intro}</p>
+    )
+  }
+</div>

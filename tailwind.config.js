@@ -26,6 +26,8 @@ export default {
           900: '#1C304D',
           950: '#121F33',
         },
+        bone: '#F5F5F4',
+        signal: '#F2C230', // amarillo de demarcación de piso: solo para destacar datos
         graphite: {
           50: '#F5F5F4',
           100: '#E0DDDC', // gris claro del isotipo
@@ -44,6 +46,7 @@ export default {
         sans: ['var(--aw-font-sans, ui-sans-serif)', ...defaultTheme.fontFamily.sans],
         serif: ['var(--aw-font-serif, ui-serif)', ...defaultTheme.fontFamily.serif],
         heading: ['var(--aw-font-heading, ui-sans-serif)', ...defaultTheme.fontFamily.sans],
+        mono: ['"IBM Plex Mono"', ...defaultTheme.fontFamily.mono],
       },
 
       animation: {

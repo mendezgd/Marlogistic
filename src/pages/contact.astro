@@ -1,70 +1,22 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import ContactUs from '~/components/widgets/Contact.astro';
-import Features2 from '~/components/widgets/Features2.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import ContactSection from '~/components/site/sections/ContactSection.astro';
+import Location from '~/components/site/sections/Location.astro';
 
 const metadata = {
   title: 'Contacto',
+  description:
+    'Escribinos para cotizar almacenamiento y logística. Respondemos dentro de las 24 horas hábiles. pedidos@marlogistic.com.ar',
 };
 ---
 
-<Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
-
-  <HeroText tagline="Contacto" title="¡Escribinos!" />
-
-  <ContactUs
-    id="form"
-    title="Dejanos tu mensaje"
-    subtitle="Completá el formulario y te respondemos por email dentro de las 24 horas hábiles."
-    inputs={[
-      {
-        type: 'text',
-        name: 'name',
-        label: 'Nombre',
-        autocomplete: 'name',
-        required: true,
-      },
-      {
-        type: 'text',
-        name: 'empresa',
-        label: 'Empresa',
-        autocomplete: 'organization',
-      },
-      {
-        type: 'email',
-        name: 'email',
-        label: 'Email',
-        autocomplete: 'email',
-        required: true,
-      },
-    ]}
-    textarea={{
-      label: 'Mensaje',
-      placeholder: 'Contanos qué necesitás: tipo de mercadería, volumen aproximado, plazos…',
-      required: true,
-    }}
-    button="Enviar mensaje"
-    description="Nuestro equipo generalmente responde dentro de las 24 horas hábiles."
+<Layout metadata={metadata} showMobileCta={false}>
+  <PageHero
+    label="Contacto"
+    title="¡Escribinos!"
+    intro="¡Estamos para ayudarte! Contanos qué necesitás y te respondemos por email."
   />
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="¡Estamos para ayudarte!"
-    columns={2}
-    items={[
-      {
-        title: 'Email',
-        description: '<a href="mailto:pedidos@marlogistic.com.ar" class="underline">pedidos@marlogistic.com.ar</a>',
-        icon: 'tabler:mail',
-      },
-      {
-        title: 'Ubicación',
-        description: 'General Alfredo Rodríguez 1137, Hurlingham, Provincia de Buenos Aires',
-        icon: 'tabler:map-pin',
-      },
-    ]}
-  />
+  <ContactSection index="01" />
+  <Location index="02" />
 </Layout>

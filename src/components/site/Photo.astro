@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const { src, alt, widths, sizes, class: className, loading = 'lazy', fetchpriority } = Astro.props;
+
+// Ancho del <img> de respaldo: el mayor de la lista (nunca el original de 3–4K px)
+const width = Math.min(Math.max(...widths), src.width);
+const height = Math.round((src.height / src.width) * width);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  widths={widths}
+  sizes={sizes}
+  width={width}
+  height={height}
+  quality={72}
+  class={className}
+  loading={loading}
+  decoding={loading === 'eager' ? 'sync' : 'async'}
+  fetchpriority={fetchpriority}
+/>

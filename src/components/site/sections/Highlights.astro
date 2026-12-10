@@ -1,0 +1,26 @@
+---
+import { highlights } from '~/data/site';
+---
+
+<section aria-label="Marlogistic en datos" class="border-b border-graphite-900/10 bg-white">
+  <dl class="mx-auto grid max-w-7xl grid-cols-2 md:grid-cols-4">
+    {
+      highlights.map(({ value, unit, label }, i) => (
+        <div
+          class:list={[
+            "flex flex-col gap-2 px-5 py-8 before:mb-2 before:block before:h-0.5 before:w-8 before:bg-signal before:content-[''] md:px-8 md:py-12",
+            i % 2 === 1 && 'border-l border-graphite-900/10',
+            i >= 2 && 'border-t border-graphite-900/10 md:border-t-0',
+            i === 2 && 'md:border-l',
+          ]}
+        >
+          <dt class="order-2 max-w-[16rem] text-sm leading-snug text-graphite-600">{label}</dt>
+          <dd class="order-1 flex items-baseline gap-1.5">
+            <span class="display text-4xl text-graphite-900 tabular-nums md:text-5xl">{value}</span>
+            {unit && <span class="font-mono text-xs uppercase tracking-wider text-brand-500">{unit}</span>}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
