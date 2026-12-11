@@ -32,7 +32,7 @@ export const hero = {
   // Frase de marca derivada de la filosofía de la empresa ("Nos impulsa el orden…")
   title: 'Tu stock en orden.',
   subtitle:
-    'Marlogistic ofrece soluciones de almacenamiento y gestión de depósitos a nivel global. Con un equipo capacitado y tecnología avanzada, garantizamos seguridad y eficiencia en la gestión de tus bienes.',
+    'Somos una empresa familiar respaldada por más de 15 años en el rubro logístico. Contamos con un equipo capacitado para ofrecer soluciones de almacenamiento y gestión avanzada durante toda la cadena de suministro. Te garantizamos seguridad y eficiencia en todas las operaciones.',
 };
 
 export const philosophy = 'Nos impulsa el orden, la innovación constante y ser proactivos.';
