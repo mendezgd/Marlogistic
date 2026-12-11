@@ -30,9 +30,9 @@ export const fullAddress = `${company.address.street}, ${company.address.localit
 
 export const hero = {
   // Frase de marca derivada de la filosofía de la empresa ("Nos impulsa el orden…")
-  title: 'Tu mercadería, en orden.',
+  title: 'Tu stock en orden.',
   subtitle:
-    'Marlogistic ofrece soluciones de almacenamiento y gestión de depósitos a nivel global. Con un equipo capacitado y tecnología avanzada, aseguramos seguridad y eficiencia en la gestión de tus bienes.',
+    'Marlogistic ofrece soluciones de almacenamiento y gestión de depósitos a nivel global. Con un equipo capacitado y tecnología avanzada, garantizamos seguridad y eficiencia en la gestión de tus bienes.',
 };
 
 export const philosophy = 'Nos impulsa el orden, la innovación constante y ser proactivos.';
@@ -48,10 +48,10 @@ export const highlights = [
 export const services = {
   title: 'Soluciones de almacenamiento adaptadas a tus necesidades.',
   intro:
-    'Nos comprometemos a ofrecer soluciones de almacenamiento de alta calidad adaptadas a tus necesidades. Descubre las ventajas de trabajar con nosotros.',
+    'Nos comprometemos a ofrecer soluciones de almacenamiento de alta calidad adaptadas a tus necesidades. Descubrí las ventajas de trabajar con nosotros.',
   items: [
     {
-      title: 'Almacenamiento Personalizado',
+      title: 'Almacenamiento personalizado',
       description: 'Espacios diseñados a medida para satisfacer las necesidades específicas de cada cliente.',
       icon: 'tabler:building-warehouse',
     },
@@ -68,20 +68,20 @@ export const services = {
       icon: 'tabler:shield-check',
     },
     {
-      title: 'Optimización de Espacios',
+      title: 'Optimización de espacios',
       description:
         'Soluciones innovadoras para maximizar el uso del espacio disponible, reduciendo costos y mejorando la eficiencia.',
       icon: 'tabler:layout-grid',
     },
     {
-      title: 'Tecnología de Vanguardia',
+      title: 'Tecnología de vanguardia',
       description: 'Equipos y sistemas avanzados para optimizar todos los procesos logísticos.',
       icon: 'tabler:cpu',
     },
     {
-      title: 'Servicio al Cliente Dedicado',
+      title: 'Servicio al cliente dedicado',
       description:
-        'Un equipo de profesionales siempre disponible para ofrecer soporte y resolver cualquier inquietud. Teniendo una comunicación constante.',
+        'Un equipo de profesionales siempre disponible para ofrecer soporte, resolver cualquier inquietud y mantener una comunicación constante.',
       icon: 'tabler:headset',
     },
   ],
@@ -98,8 +98,8 @@ export const specSheet = [
 ];
 
 export const facilities = {
-  title: 'Instalaciones preparadas para cuidar tus bienes.',
-  guarantee: 'Garantizamos satisfacción del servicio en todos los procesos contratados.',
+  title: 'Infraestructura diseñada para la protección y gestión de tu stock.',
+  guarantee: 'Garantizamos la satisfacción del servicio en todos los procesos contratados.',
 };
 
 export const advantages = [
@@ -108,11 +108,11 @@ export const advantages = [
     description: 'Implementamos sistemas automatizados para optimizar la eficiencia operativa.',
   },
   {
-    title: 'Innovación Continua',
+    title: 'Innovación continua',
     description: 'Nos esforzamos constantemente en mejorar y adoptar nuevas tecnologías.',
   },
   {
-    title: 'Maquinaria de Última Generación',
+    title: 'Maquinaria de última generación',
     description: 'Equipos modernos y eficientes para garantizar una manipulación correcta y segura de tus bienes.',
   },
   {
@@ -124,7 +124,7 @@ export const advantages = [
     description: 'Ofrecemos total transparencia en todas nuestras operaciones y procesos.',
   },
   {
-    title: 'Facilidad de Acceso',
+    title: 'Facilidad de acceso',
     description:
       'Nuestras instalaciones están ubicadas geográficamente para facilitar el acceso a los distintos puntos del país.',
   },
@@ -135,16 +135,16 @@ export const about = {
     'Nuestra experiencia de más de una década en la industria logística nos permite ofrecer servicios confiables, respaldados por la dedicación de una empresa familiar.',
   values: [
     {
-      title: 'Trato Personalizado',
+      title: 'Trato personalizado',
       description: 'En Marlogistic nos enorgullecemos de ofrecer un trato cercano y personalizado.',
     },
     {
-      title: 'Experiencia Heredada',
+      title: 'Experiencia heredada',
       description:
         'Nuestra experiencia se ha transmitido de generación en generación, asegurando un conocimiento profundo y un servicio de calidad.',
     },
     {
-      title: 'Valores Fundamentales',
+      title: 'Valores fundamentales',
       description:
         'La integridad, la honestidad y la responsabilidad son pilares que guían todas nuestras operaciones diarias.',
     },

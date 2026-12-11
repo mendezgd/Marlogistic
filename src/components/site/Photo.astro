@@ -14,8 +14,12 @@ export interface Props {
 
 const { src, alt, widths, sizes, class: className, loading = 'lazy', fetchpriority } = Astro.props;
 
+// Nunca generar variantes más anchas que la imagen original (se verían agrandadas)
+const usableWidths = widths.filter((w) => w <= src.width);
+if (!usableWidths.length) usableWidths.push(src.width);
+
 // Ancho del <img> de respaldo: el mayor de la lista (nunca el original de 3–4K px)
-const width = Math.min(Math.max(...widths), src.width);
+const width = Math.min(Math.max(...usableWidths), src.width);
 const height = Math.round((src.height / src.width) * width);
 ---
 
@@ -24,7 +28,7 @@ const height = Math.round((src.height / src.width) * width);
   alt={alt}
   formats={['avif', 'webp']}
   fallbackFormat="jpg"
-  widths={widths}
+  widths={usableWidths}
   sizes={sizes}
   width={width}
   height={height}
