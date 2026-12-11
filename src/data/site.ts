@@ -39,7 +39,7 @@ export const philosophy = 'Nos impulsa el orden, la innovación constante y ser 
 
 /** Datos destacados: todos surgen de textos existentes del sitio. */
 export const highlights = [
-  { value: '+10', unit: 'años', label: 'de experiencia en la industria logística' },
+  { value: '+15', unit: 'años', label: 'de experiencia en la industria logística' },
   { value: '24/7', unit: '', label: 'vigilancia continua de los bienes almacenados' },
   { value: '24 h', unit: 'hábiles', label: 'para responder cada consulta' },
   { value: '3PL', unit: '', label: 'transporte y distribución en toda la cadena' },
@@ -93,7 +93,7 @@ export const specSheet = [
   { label: 'Accesos', value: 'A pocos km de la Av. Bernabé Márquez (Ruta 4) y del Camino del Buen Ayre' },
   { label: 'Seguridad', value: 'Vigilancia continua 24/7 y protocolos estrictos' },
   { label: 'Equipamiento', value: 'Maquinaria de última generación' },
-  { label: 'Experiencia', value: 'Más de una década en la industria logística' },
+  { label: 'Experiencia', value: 'Más de 15 años en la industria logística' },
   { label: 'Respuesta', value: 'Dentro de las 24 horas hábiles' },
 ];
 
@@ -132,7 +132,7 @@ export const advantages = [
 
 export const about = {
   intro:
-    'Nuestra experiencia de más de una década en la industria logística nos permite ofrecer servicios confiables, respaldados por la dedicación de una empresa familiar.',
+    'Nuestra experiencia de más de 15 años en la industria logística nos permite ofrecer servicios confiables, respaldados por la dedicación de una empresa familiar.',
   values: [
     {
       title: 'Trato personalizado',
