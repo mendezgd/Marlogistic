@@ -98,7 +98,7 @@ export const specSheet = [
 ];
 
 export const facilities = {
-  title: 'Infraestructura diseñada para la protección y gestión de tu stock.',
+  title: 'Infraestructura para proteger y gestionar tu stock.',
   guarantee: 'Garantizamos la satisfacción del servicio en todos los procesos contratados.',
 };
 

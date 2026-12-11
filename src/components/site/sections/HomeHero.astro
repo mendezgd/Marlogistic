@@ -1,7 +1,7 @@
 ---
 import Photo from '~/components/site/Photo.astro';
 import { Icon } from 'astro-icon/components';
-import heroImage from '~/assets/images/hero-deposito.jpg';
+import heroImage from '~/assets/images/hero-deposito.webp';
 import { company, hero, philosophy } from '~/data/site';
 
 const slats = Array.from({ length: 10 });
@@ -10,10 +10,10 @@ const slats = Array.from({ length: 10 });
 <section class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-graphite-950 text-bone">
   <Photo
     src={heroImage}
-    widths={[640, 960, 1280]}
+    widths={[640, 960, 1344]}
     sizes="100vw"
-    alt="Depósito de Marlogistic con autoelevadores, portón de carga y rampa en la playa de maniobras"
-    class="absolute inset-0 -z-20 h-full w-full object-cover object-[38%_center] md:object-[62%_center]"
+    alt="Fachada del depósito de Marlogistic con portón de carga, rampa y playa de maniobras"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-[66%_center] md:object-[60%_center]"
     loading="eager"
     fetchpriority="high"
   />
