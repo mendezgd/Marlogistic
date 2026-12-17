@@ -42,7 +42,7 @@ export const highlights = [
   { value: '+15', unit: 'años', label: 'de experiencia en la industria logística' },
   { value: '24/7', unit: '', label: 'vigilancia continua de los bienes almacenados' },
   { value: '24 h', unit: 'hábiles', label: 'para responder cada consulta' },
-  { value: '3PL', unit: '', label: 'transporte y distribución en toda la cadena' },
+  { value: '3PL', unit: '', label: 'almacenamiento, transporte y control de stock' },
 ];
 
 export const services = {
@@ -70,12 +70,12 @@ export const services = {
     {
       title: 'Optimización de espacios',
       description:
-        'Soluciones innovadoras para maximizar el uso del espacio disponible, reduciendo costos y mejorando la eficiencia.',
+        'Soluciones innovadoras para maximizar el uso del espacio, reduciendo costos y mejorando los tiempos de entrega.',
       icon: 'tabler:layout-grid',
     },
     {
       title: 'Tecnología de vanguardia',
-      description: 'Equipos y sistemas avanzados para optimizar todos los procesos logísticos.',
+      description: 'Equipos y sistemas avanzados para optimizar toda la cadena de suministro.',
       icon: 'tabler:cpu',
     },
     {
@@ -105,7 +105,7 @@ export const facilities = {
 export const advantages = [
   {
     title: 'Automatización',
-    description: 'Implementamos sistemas automatizados para optimizar la eficiencia operativa.',
+    description: 'Implementamos herramientas tecnológicas para optimizar el almacenamiento, la distribución y el control de stock.',
   },
   {
     title: 'Innovación continua',
@@ -121,12 +121,12 @@ export const advantages = [
   },
   {
     title: 'Transparencia',
-    description: 'Ofrecemos total transparencia en todas nuestras operaciones y procesos.',
+    description: 'Brindamos información clara y precisa en todos nuestros servicios.',
   },
   {
     title: 'Facilidad de acceso',
     description:
-      'Nuestras instalaciones están ubicadas geográficamente para facilitar el acceso a los distintos puntos del país.',
+      'Nuestras instalaciones estan ubicadas estratégicamente para facilitar la distribución a los distintos puntos del pais.',
   },
 ];
 
