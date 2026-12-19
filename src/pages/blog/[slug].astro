@@ -102,7 +102,12 @@ const jsonLd = {
           <h2 id="mas-articulos" class="display mt-4 text-3xl text-graphite-900 sm:text-4xl">
             Más artículos
           </h2>
-          <ul class="mt-10 grid border-l border-t border-graphite-900/10 md:grid-cols-3">
+          <ul
+            class:list={[
+              'mt-10 grid border-l border-t border-graphite-900/10',
+              others.length === 1 ? 'max-w-xl' : others.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3',
+            ]}
+          >
             {others.slice(0, 3).map((a) => (
               <li class="border-b border-r border-graphite-900/10">
                 <a href={articleUrl(a)} class="group flex h-full flex-col p-7 transition-colors hover:bg-bone">

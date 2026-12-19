@@ -2,11 +2,11 @@
 title: 'Cross Docking: ¿qué es y cuáles son sus beneficios logísticos?'
 subtitle: 'Optimización de tiempos y eficiencia en la distribución'
 excerpt: 'Cómo funciona el Cross Docking, qué beneficios aporta y qué se necesita para implementarlo en tu cadena de suministro.'
-publishDate: 2021-04-22
+publishDate: 2022-08-09
 image: ~/assets/images/usarblog.jpg
 imageAlt: 'Autoelevadores cargando un contenedor por rampa y un camión en simultáneo en la playa de maniobras'
 category: 'Distribución'
-order: 3
+order: 2
 ---
 
 El Cross Docking es una estrategia logística que permite agilizar la distribución de mercaderías mediante su recepción, clasificación y despacho, reduciendo al mínimo la necesidad de almacenamiento intermedio.
