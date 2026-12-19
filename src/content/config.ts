@@ -63,6 +63,25 @@ const postCollection = defineCollection({
   }),
 });
 
+/** Artículos del blog de Marlogistic (src/content/blog/*.md) */
+const blogCollection = defineCollection({
+  type: 'content',
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      excerpt: z.string(),
+      publishDate: z.date(),
+      image: image(),
+      imageAlt: z.string(),
+      category: z.string(),
+      /** Orden dentro del listado cuando dos artículos comparten fecha */
+      order: z.number().optional(),
+      draft: z.boolean().optional(),
+    }),
+});
+
 export const collections = {
   post: postCollection,
+  blog: blogCollection,
 };

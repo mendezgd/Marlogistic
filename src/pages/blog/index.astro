@@ -1,0 +1,74 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/site/PageHero.astro';
+import Photo from '~/components/site/Photo.astro';
+import ContactSection from '~/components/site/sections/ContactSection.astro';
+import { getArticles, articleUrl, readingMinutes } from '~/utils/articles';
+
+const articles = await getArticles();
+
+const metadata = {
+  title: 'Blog',
+  description:
+    'Artículos sobre logística 3PL, almacenamiento, Cross Docking e infraestructura logística, desde nuestro depósito en Hurlingham, Zona Oeste.',
+};
+---
+
+<Layout metadata={metadata}>
+  <PageHero
+    label="Blog"
+    title="Logística, explicada."
+    intro="Conceptos, servicios e infraestructura: todo lo que necesitás saber para tercerizar tu logística con confianza."
+  />
+
+  <section aria-label="Artículos" class="bg-bone py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 md:px-8">
+      <ul class="grid gap-6 md:grid-cols-2 md:gap-8">
+        {
+          articles.map((article, i) => (
+            <li>
+              <a
+                href={articleUrl(article)}
+                class="group flex h-full flex-col overflow-hidden border border-graphite-900/10 bg-white transition-colors hover:border-brand-500/40"
+              >
+                <div class="aspect-[16/9] overflow-hidden bg-graphite-100">
+                  <Photo
+                    src={article.data.image}
+                    alt={article.data.imageAlt}
+                    widths={[480, 720, 960]}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                  />
+                </div>
+                <div class="flex flex-1 flex-col p-7 md:p-9">
+                  <p class="section-label flex items-center gap-3 text-brand-500">
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    <span class="h-px w-6 bg-brand-500/60" aria-hidden="true" />
+                    <span>{article.data.category}</span>
+                  </p>
+                  <h2 class="display mt-5 text-2xl leading-tight text-graphite-900 md:text-[1.75rem]">
+                    {article.data.title}
+                  </h2>
+                  <p class="mt-2 font-medium text-graphite-700">{article.data.subtitle}</p>
+                  <p class="mt-4 leading-relaxed text-graphite-600">{article.data.excerpt}</p>
+                  <div class="mt-auto flex items-center justify-between pt-8">
+                    <span class="font-mono text-xs uppercase tracking-[0.18em] text-graphite-400">
+                      {readingMinutes(article)} min de lectura
+                    </span>
+                    <span class="link-arrow group-hover:underline">
+                      Leer artículo <Icon name="tabler:arrow-right" class="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ContactSection index="01" />
+</Layout>

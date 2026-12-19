@@ -1,0 +1,125 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import Photo from '~/components/site/Photo.astro';
+import ContactSection from '~/components/site/sections/ContactSection.astro';
+import { company } from '~/data/site';
+import { getArticles, articleUrl, formatDate, readingMinutes, type Article } from '~/utils/articles';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article, articles } }));
+}
+
+interface Props {
+  article: Article;
+  articles: Article[];
+}
+
+const { article, articles } = Astro.props;
+const { Content } = await article.render();
+const { title, subtitle, excerpt, publishDate, image, imageAlt, category } = article.data;
+const others = articles.filter((a) => a.slug !== article.slug);
+
+const metadata = {
+  title,
+  description: `${subtitle}. ${excerpt}`,
+  openGraph: { type: 'article' },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: excerpt,
+  datePublished: publishDate.toISOString(),
+  author: { '@type': 'Organization', name: company.name },
+  publisher: { '@type': 'Organization', name: company.name },
+  mainEntityOfPage: new URL(articleUrl(article), Astro.site).toString(),
+};
+---
+
+<Layout metadata={metadata}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article>
+    <header class="relative isolate overflow-hidden bg-graphite-950 text-bone">
+      <div class="shutter-pattern absolute inset-0 -z-10" style="--shutter-opacity:0.12" aria-hidden="true"></div>
+      <div class="mx-auto max-w-4xl px-5 py-14 md:px-8 md:py-20">
+        <a href="/blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-300 hover:underline">
+          <Icon name="tabler:arrow-left" class="h-4 w-4" aria-hidden="true" /> Volver al blog
+        </a>
+        <p class="section-label mt-8 flex items-center gap-3 text-brand-300">
+          <span class="h-px w-8 bg-brand-300/60" aria-hidden="true"></span>
+          {category}
+        </p>
+        <h1 class="display mt-5 text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h1>
+        <p class="mt-5 text-xl leading-relaxed text-graphite-200">{subtitle}</p>
+        <p class="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-graphite-300">
+          <time datetime={publishDate.toISOString()}>{formatDate(publishDate)}</time> · {readingMinutes(article)} min de lectura
+        </p>
+      </div>
+    </header>
+
+    <div class="bg-bone pb-20 md:pb-28">
+      <div class="mx-auto max-w-4xl px-5 md:px-8">
+        <div class="relative -mt-px aspect-[16/9] overflow-hidden bg-graphite-100">
+          <Photo
+            src={image}
+            alt={imageAlt}
+            widths={[720, 960, 1280]}
+            sizes="(min-width: 896px) 896px, 100vw"
+            class="h-full w-full object-cover"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+
+        <div
+          class="prose prose-lg mx-auto mt-12 max-w-3xl prose-p:leading-relaxed prose-p:text-graphite-700 prose-headings:font-extrabold prose-headings:text-graphite-900 prose-a:text-brand-500 md:mt-16"
+        >
+          <Content />
+        </div>
+
+        <div class="mx-auto mt-14 flex max-w-3xl flex-col items-start justify-between gap-4 border-t border-graphite-900/10 pt-8 sm:flex-row sm:items-center">
+          <p class="text-graphite-600">¿Querés saber cómo podemos ayudarte?</p>
+          <a href="/contact" class="btn-primary">
+            Pedir cotización <Icon name="tabler:arrow-right" class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    others.length > 0 && (
+      <section aria-labelledby="mas-articulos" class="border-t border-graphite-900/10 bg-white py-16 md:py-20">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <p class="section-label flex items-center gap-3 text-brand-500">
+            <span class="h-px w-8 bg-brand-500/60" aria-hidden="true" />
+            Seguí leyendo
+          </p>
+          <h2 id="mas-articulos" class="display mt-4 text-3xl text-graphite-900 sm:text-4xl">
+            Más artículos
+          </h2>
+          <ul class="mt-10 grid border-l border-t border-graphite-900/10 md:grid-cols-3">
+            {others.slice(0, 3).map((a) => (
+              <li class="border-b border-r border-graphite-900/10">
+                <a href={articleUrl(a)} class="group flex h-full flex-col p-7 transition-colors hover:bg-bone">
+                  <span class="section-label text-brand-500">{a.data.category}</span>
+                  <span class="display mt-4 text-xl leading-snug text-graphite-900">{a.data.title}</span>
+                  <span class="mt-2 text-graphite-600">{a.data.subtitle}</span>
+                  <span class="link-arrow mt-auto pt-6">
+                    Leer <Icon name="tabler:arrow-right" class="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <ContactSection index="01" />
+</Layout>

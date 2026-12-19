@@ -165,5 +165,6 @@ export const nav = [
   { text: 'Instalaciones', href: '/#instalaciones' },
   { text: 'Nosotros', href: '/#nosotros' },
   { text: 'Ubicación', href: '/ubicacion' },
+  { text: 'BLOG', href: '/blog' },
   { text: 'Contacto', href: '/contact' },
 ];
