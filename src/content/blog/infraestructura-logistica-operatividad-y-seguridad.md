@@ -3,8 +3,8 @@ title: 'Infraestructura logística: operatividad y seguridad'
 subtitle: 'Instalaciones preparadas para operaciones eficientes'
 excerpt: 'Playa de maniobras propia, rampa de acceso a contenedores y vigilancia 24 horas: así preparamos nuestras instalaciones.'
 publishDate: 2019-11-12
-image: ~/assets/images/mar7.webp
-imageAlt: 'Exterior del depósito con playa de maniobras'
+image: ~/assets/images/usarblog3.jpg
+imageAlt: 'Vista desde el portón del depósito: autoelevador cargando un contenedor mediante rampa'
 category: 'Infraestructura'
 order: 4
 ---

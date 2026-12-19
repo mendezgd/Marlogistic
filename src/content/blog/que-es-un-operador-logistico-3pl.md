@@ -3,8 +3,8 @@ title: '¿Qué es un operador logístico 3PL?'
 subtitle: 'Soluciones eficientes para la gestión logística empresarial'
 excerpt: 'Qué hace un operador 3PL, cómo funciona la tercerización logística y por qué puede ser una decisión estratégica para tu empresa.'
 publishDate: 2025-09-16
-image: ~/assets/images/mar5.webp
-imageAlt: 'Interior del depósito de Marlogistic con estanterías y pasillos demarcados'
+image: ~/assets/images/usarblog2.jpg
+imageAlt: 'Nave del depósito con estanterías de racks, pallets y pasillos demarcados'
 category: 'Logística 3PL'
 order: 1
 ---

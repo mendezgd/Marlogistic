@@ -35,8 +35,6 @@ export const hero = {
     'Somos una empresa familiar respaldada por más de 15 años en el rubro logístico. Contamos con un equipo capacitado para ofrecer soluciones de almacenamiento y gestión avanzada durante toda la cadena de suministro.',
 };
 
-export const philosophy = 'Nos impulsa el orden, la innovación constante y ser proactivos.';
-
 /** Datos destacados: todos surgen de textos existentes del sitio. */
 export const highlights = [
   { value: '+15', unit: 'años', label: 'de experiencia en la industria logística' },
@@ -79,7 +77,7 @@ export const services = {
       icon: 'tabler:cpu',
     },
     {
-      title: 'Servicio al cliente dedicado',
+      title: 'Servicio dedicado al cliente',
       description:
         'Un equipo de profesionales siempre disponible para ofrecer soporte, resolver cualquier inquietud y mantener una comunicación constante.',
       icon: 'tabler:headset',
@@ -99,13 +97,12 @@ export const specSheet = [
 
 export const facilities = {
   title: 'Infraestructura para proteger y gestionar tu stock.',
-  guarantee: 'Garantizamos la satisfacción del servicio en todos los procesos contratados.',
 };
 
 export const advantages = [
   {
     title: 'Automatización',
-    description: 'Implementamos herramientas tecnológicas para optimizar el almacenamiento, la distribución y el control de stock.',
+    description: 'Implementamos procesos para optimizar el almacenamiento, la distribución y el control de stock.',
   },
   {
     title: 'Innovación continua',
@@ -113,7 +110,7 @@ export const advantages = [
   },
   {
     title: 'Maquinaria de última generación',
-    description: 'Equipos modernos y eficientes para garantizar una manipulación correcta y segura de tus bienes.',
+    description: 'Equipos modernos y eficientes para garantizar una manipulación correcta y segura de tu stock.',
   },
   {
     title: 'Escalabilidad',

@@ -3,8 +3,8 @@ title: 'Soluciones logísticas integrales en Zona Oeste'
 subtitle: 'Almacenamiento, control de stock y distribución de mercaderías'
 excerpt: 'Desde Good Park, Hurlingham, acompañamos a empresas que buscan tercerizar su almacenamiento y distribución en el Gran Buenos Aires.'
 publishDate: 2023-06-08
-image: ~/assets/images/mar6.webp
-imageAlt: 'Interior del depósito con mercadería paletizada y bobinas'
+image: ~/assets/images/usarblog4.jpg
+imageAlt: 'Dos autoelevadores trabajando en la descarga de un contenedor junto al depósito'
 category: 'Zona Oeste'
 order: 2
 ---

@@ -2,7 +2,7 @@
 import Photo from '~/components/site/Photo.astro';
 import { Icon } from 'astro-icon/components';
 import SectionHeading from '~/components/site/SectionHeading.astro';
-import { about, philosophy } from '~/data/site';
+import { about } from '~/data/site';
 import mar5 from '~/assets/images/mar5.webp';
 ---
 
@@ -19,12 +19,6 @@ import mar5 from '~/assets/images/mar5.webp';
           class="h-full w-full object-cover"
           loading="lazy"
         />
-      </div>
-      <div
-        class="absolute -bottom-6 -right-3 max-w-[16rem] rounded bg-graphite-950 p-5 text-bone shadow-xl sm:-right-6"
-      >
-        <p class="section-label text-brand-300">Filosofía</p>
-        <p class="mt-2 leading-snug">{philosophy}</p>
       </div>
     </div>
 
