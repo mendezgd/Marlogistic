@@ -45,7 +45,7 @@ export const footerData = {
       links: [
         { text: 'Contactanos', href: '/contact' },
         { text: 'Ubicación', href: '/ubicacion' },
-        { text: 'Solicitar presupuesto', href: 'mailto:pedidos@marlogistic.com.ar' },
+        { text: 'Solicitar presupuesto', href: 'mailto:Info@marlogistic.com.ar' },
       ],
     },
   ],

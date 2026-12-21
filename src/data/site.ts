@@ -9,7 +9,7 @@
 export const company = {
   name: 'Marlogistic',
   category: 'Operador logístico 3PL',
-  email: 'pedidos@marlogistic.com.ar',
+  email: 'Info@marlogistic.com.ar',
   address: {
     street: 'General Alfredo Rodríguez 1137',
     locality: 'Hurlingham',
