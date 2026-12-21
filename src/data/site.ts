@@ -145,6 +145,10 @@ export const about = {
       description:
         'La integridad, la honestidad y la responsabilidad son pilares que guían todas nuestras operaciones diarias.',
     },
+    {
+      title: 'Nuestra filosofía',
+      description: 'Nos impulsa el orden, la innovación constante y ser proactivos.',
+    },
   ],
 };
 
