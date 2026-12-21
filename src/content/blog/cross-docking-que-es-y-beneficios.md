@@ -2,7 +2,7 @@
 title: 'Cross Docking: ¿qué es y cuáles son sus beneficios logísticos?'
 subtitle: 'Optimización de tiempos y eficiencia en la distribución'
 excerpt: 'Cómo funciona el Cross Docking, qué beneficios aporta y qué se necesita para implementarlo en tu cadena de suministro.'
-publishDate: 2022-08-09
+publishDate: 2026-11-18
 image: ~/assets/images/usarblog.jpg
 imageAlt: 'Autoelevadores cargando un contenedor por rampa y un camión en simultáneo en la playa de maniobras'
 category: 'Distribución'

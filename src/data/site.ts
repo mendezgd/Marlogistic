@@ -62,7 +62,7 @@ export const services = {
     {
       title: 'Seguridad 24/7',
       description:
-        'Vigilancia continua y protocolos estrictos para garantizar la protección de los bienes almacenados.',
+        'Vigilancia continua y protocolos estrictos para garantizar la protección de tu stock.',
       icon: 'tabler:shield-check',
     },
     {
