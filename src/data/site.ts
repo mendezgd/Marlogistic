@@ -44,7 +44,7 @@ export const highlights = [
 ];
 
 export const services = {
-  title: 'Soluciones de almacenamiento adaptadas a tus necesidades.',
+  title: 'Soluciones de almacenamiento customizadas a cada cliente y sus objetivos.',
   intro:
     'Nos comprometemos a ofrecer soluciones de almacenamiento de alta calidad adaptadas a tus necesidades. Descubrí las ventajas de trabajar con nosotros.',
   items: [
@@ -129,16 +129,11 @@ export const advantages = [
 
 export const about = {
   intro:
-    'Nuestra experiencia de más de 15 años en la industria logística nos permite ofrecer servicios confiables, respaldados por la dedicación de una empresa familiar.',
+    'Nuestra experiencia de más de 15 años en la industria logística nos permite ofrecer servicios confiables. La responsabilidad es uno de nuestros pilares fundamentales.',
   values: [
     {
       title: 'Trato personalizado',
       description: 'En Marlogistic nos enorgullecemos de ofrecer un trato cercano y personalizado.',
-    },
-    {
-      title: 'Experiencia heredada',
-      description:
-        'Nuestra experiencia se ha transmitido de generación en generación, asegurando un conocimiento profundo y un servicio de calidad.',
     },
     {
       title: 'Valores fundamentales',
