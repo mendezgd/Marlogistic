@@ -138,7 +138,7 @@ export const about = {
     {
       title: 'Valores fundamentales',
       description:
-        'La integridad, la honestidad y la responsabilidad son pilares que guían todas nuestras operaciones diarias.',
+        'La integridad, honestidad y responsabilidad son nuestros pilares a la hora de avanzar y cumplir con los procesos diarios.',
     },
     {
       title: 'Nuestra filosofía',
